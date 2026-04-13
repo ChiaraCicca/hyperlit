@@ -1,0 +1,16 @@
+# Temp files
+.tmp/
+*.tmp
+
+# Environment
+.env
+
+# Screenshots (local dev only)
+*.html.png
+*.html\ (1).png
+Immagine*.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

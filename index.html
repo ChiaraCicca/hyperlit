@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HYPER-LIT — Hello, Darkness. We Will Design</title>
+  <meta name="description" content="A spatial installation on light pollution. BASE Milan, Milano Design Week 2026. 20–26 April 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,700;1,14..32,300&display=swap" rel="stylesheet">
+  <style>
+
+    /* ── RESET ── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font: inherit;
+      vertical-align: baseline;
+    }
+
+    /* ── DESIGN TOKENS ── */
+    :root {
+      --black:      #000000;
+      --near-black: #080808;
+      --dark:       #0d0d0d;
+      --white:      #ffffff;
+      --off-white:  #f2f2f2;
+      --grey:       #888888;
+      --light-grey: #c8c8c8;
+      --rule:       #1e1e1e;
+      --neon:       #c6d8ff;
+
+      --pad-x: clamp(1.5rem, 6vw, 7rem);
+      --pad-y: clamp(5rem, 9vw, 10rem);
+
+      --space-10:  0.625rem;
+      --space-14:  0.875rem;
+      --space-16:  1rem;
+      --space-20:  1.25rem;
+      --space-24:  1.5rem;
+      --space-36:  2.25rem;
+      --space-42:  2.625rem;
+      --space-56:  3.5rem;
+      --space-72:  4.5rem;
+    }
+
+    /* ── BASE ── */
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: var(--white);
+      background: var(--black);
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.25;
+      overflow-x: hidden;
+    }
+
+    img  { display: block; max-width: 100%; }
+    a    { color: inherit; text-decoration: none; }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.85s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.on  { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding: var(--space-20) var(--pad-x);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--black);
+      border-bottom: 1px solid var(--rule);
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .nav-brand {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: var(--space-36);
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      color: var(--grey);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ══════════════════════════════
+       HERO — large title + subtitle
+    ══════════════════════════════ */
+    .hero {
+      padding-top: calc(3.5rem + 1.5rem);
+      padding-left: var(--pad-x);
+      padding-right: var(--pad-x);
+      padding-bottom: var(--space-36);
+    }
+
+    .hero-title {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(5rem, 17vw, 15rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.88;
+      color: var(--white);
+      margin-bottom: var(--space-24);
+    }
+
+    .hero-subtitle {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(0.4rem, 1vw, 0.8rem);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════
+       HERO ROW — image left + intro text right
+    ══════════════════════════════ */
+    .hero-row {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero-image {
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-text {
+      padding: var(--space-42) var(--pad-x) var(--space-42) var(--space-42);
+      border-left: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: var(--space-24);
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .eyebrow {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      display: block;
+    }
+
+    .hero-headline {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.45rem);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-body {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: var(--grey);
+    }
+
+    .hero-body p + p { margin-top: var(--space-16); }
+
+    .link-accent {
+      color: var(--neon);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ══════════════════════════════
+       STATS — reference image style
+       Left: large bold heading
+       Right: 4 stat columns
+    ══════════════════════════════ */
+    .stats {
+      padding: var(--pad-y) var(--pad-x);
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: var(--space-72);
+      align-items: center;
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .stats-heading {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-36);
+    }
+
+    .stat-num {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: var(--space-14);
+      color: var(--white);
+    }
+
+    .stat-desc {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: var(--grey);
+    }
+
+    /* ══════════════════════════════
+       TWO-COLUMN SECTIONS
+    ══════════════════════════════ */
+    .sec-two-col {
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sec-col-text {
+      padding: var(--pad-y) var(--pad-x);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .sec-label {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: var(--space-56);
+      display: block;
+    }
+
+    .col-heading {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-36);
+    }
+
+    .col-body {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.875rem;
+      line-height: 1.8;
+      color: var(--grey);
+    }
+
+    .col-body p + p { margin-top: var(--space-20); }
+    .col-body strong { color: var(--white); font-weight: 500; }
+
+    .col-body .cat-label {
+      display: block;
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-top: var(--space-36);
+      margin-bottom: var(--space-10);
+    }
+
+    .sec-col-image {
+      overflow: hidden;
+      border-left: 1px solid var(--rule);
+    }
+
+    .sec-col-image.image-left {
+      border-left: none;
+      border-right: 1px solid var(--rule);
+    }
+
+    .sec-col-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ══════════════════════════════
+       OVER-LIT — video section
+    ══════════════════════════════ */
+    .sec-col-video {
+      overflow: hidden;
+      border-left: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-56) var(--space-42);
+      background: var(--near-black);
+    }
+
+    .video-frame {
+      width: 100%;
+      max-width: 668px;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ══════════════════════════════
+       FULL-WIDTH IMAGE
+    ══════════════════════════════ */
+    .full-image {
+      border-top: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    .full-image img {
+      width: 100%;
+      height: 70vh;
+      min-height: 420px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ══════════════════════════════
+       CREDITS
+    ══════════════════════════════ */
+    .credits {
+      padding: var(--pad-y) var(--pad-x);
+      border-top: 1px solid var(--rule);
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-36);
+      margin-top: var(--space-56);
+    }
+
+    .cred-role {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: var(--space-14);
+      display: block;
+    }
+
+    .cred-name {
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════
+       BOTTOM LOGOTYPE
+    ══════════════════════════════ */
+    .bottom-logo {
+      border-top: 1px solid var(--rule);
+      padding: var(--space-56) var(--pad-x) var(--space-42);
+      overflow: hidden;
+    }
+
+    .bottom-logo span {
+      display: block;
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+      font-size: clamp(5.5rem, 19vw, 17rem);
+      font-weight: 500;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      padding: var(--space-36) var(--pad-x);
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-16);
+      font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    }
+
+    .foot-brand {
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+
+    .foot-info {
+      font-size: 0.72rem;
+      color: var(--grey);
+      text-align: right;
+      line-height: 1.65;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 1100px) {
+      .stats {
+        grid-template-columns: 1fr;
+        gap: var(--space-42);
+      }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 919px) {
+      .hero-row { grid-template-columns: 1fr; }
+      .hero-image img { min-height: 380px; height: 380px; }
+      .hero-text {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding: var(--space-36) var(--pad-x);
+      }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .sec-two-col { grid-template-columns: 1fr; }
+      .sec-col-image {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+      .sec-col-image.image-left {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .sec-col-image img { min-height: 320px; height: 320px; }
+      .sec-col-video {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding: var(--space-42) var(--pad-x);
+      }
+      .credits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+      .credits-grid { grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+      footer { flex-direction: column; align-items: flex-start; }
+      .foot-info { text-align: left; }
+    }
+
+    @media (max-width: 480px) {
+      .credits-grid { grid-template-columns: 1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">Hyper-Lit</a>
+    <ul class="nav-links">
+      <li><a href="#concept">Concept</a></li>
+      <li><a href="#installation">Installation</a></li>
+      <li><a href="#credits">Credits</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO TITLE + SUBTITLE -->
+  <div class="hero">
+    <h1 class="hero-title reveal">HYPER-LIT</h1>
+    <p class="hero-subtitle reveal d1">A project by Studio Superfluo and Chiara Ciccarelli</p>
+  </div>
+
+  <!-- HERO ROW: image + intro text -->
+  <div class="hero-row">
+    <div class="hero-image reveal">
+      <img src="brand_assets/img-13199-Fasci.jpeg" alt="HYPER-LIT — light installation">
+    </div>
+    <div class="hero-text">
+      <span class="eyebrow reveal">BASE Milan · Milano Design Week 2026</span>
+      <p class="hero-headline reveal">
+        The nighttime environment is a precious and fragile natural resource for all life on Earth. Yet the glow of uncontrolled outdoor lighting has erased the stars and reshaped our collective perception of the night.
+      </p>
+      <div class="hero-body reveal">
+        <p>Light pollution, the excessive or inappropriate use of artificial light at night (ALAN), is affecting human health, wildlife behavior, and our ability to observe stars and other celestial objects. Darkness is not the absence of light, but a condition that enables rest, regeneration, orientation, and coexistence. Its disappearance reshapes perception and collective experience.</p>
+        <p style="margin-top: var(--space-24);">
+          <a href="#concept" class="link-accent">Learn more about the project →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS — reference style: bold heading left, 4 stats right -->
+  <section class="stats">
+    <h2 class="stats-heading reveal">Are We<br>Blind at<br>Night?</h2>
+    <div class="stats-grid">
+      <div class="reveal">
+        <p class="stat-num">80%</p>
+        <p class="stat-desc">of the world's population lives under skyglow</p>
+      </div>
+      <div class="reveal d1">
+        <p class="stat-num">33%</p>
+        <p class="stat-desc">of people can no longer see the Milky Way due to artificial light</p>
+      </div>
+      <div class="reveal d2">
+        <p class="stat-num">2–6%</p>
+        <p class="stat-desc">annual increase in artificial outdoor lighting, in both area and brightness</p>
+      </div>
+      <div class="reveal d3">
+        <p class="stat-num">200–300 km</p>
+        <p class="stat-desc">distance from which light domes of large cities remain visible</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONCEPT: text left, image right -->
+  <section class="sec-two-col" id="concept">
+    <div class="sec-col-text">
+      <span class="sec-label reveal">The Concept</span>
+      <h2 class="col-heading reveal">Undrowned<br>Night</h2>
+      <div class="col-body reveal">
+        <p>Night is not just darkness. It is a biological, ecological, and cultural resource. When it disappears, everything shifts:</p>
+        <span class="cat-label">Humans</span>
+        <p>Artificial light can wreak havoc on human circadian rhythms. Nocturnal light interrupts sleep and confuses the circadian rhythm and lowers melatonin production, which results in sleep deprivation, fatigue, headaches, stress, anxiety, and other health problems.</p>
+        <span class="cat-label">Animals</span>
+        <p>Studies show that light pollution is also impacting animal behaviors, such as migration patterns, wake-sleep habits, and habitat formation.</p>
+        <span class="cat-label">Plants</span>
+        <p>Light pollution disrupts plant life by messing with their internal clocks, causing them to leaf out earlier and stay green longer, which risks frost damage and depletes energy reserves.</p>
+      </div>
+    </div>
+    <div class="sec-col-image reveal d1">
+      <img src="brand_assets/Render Closeup Interior_Night.jpg" alt="HYPER-LIT — interior corridor, night">
+    </div>
+  </section>
+
+  <!-- OVER-LIT: text left, video right (3:4 frame) -->
+  <section class="sec-two-col" id="overlit">
+    <div class="sec-col-text">
+      <span class="sec-label reveal">Over-Lit</span>
+      <h2 class="col-heading reveal">Overlit</h2>
+      <div class="col-body reveal">
+        <p>Historically conceived as a space of quiet, the night has been progressively dominated by luminous devices, becoming a condition of permanent hyper-exposure. In contemporary cities, artificial light operates as both an economic and media infrastructure, turning urban space into a continuous marketplace.</p>
+        <p>Times Square, Piccadilly Circus, and Shibuya exemplify this condition: screens, signage, and advertising saturate space with images and visual stimuli, establishing a model of hyper-illumination that has been replicated globally.</p>
+        <p>While artificial light plays an essential role in safety and orientation within public space, well-established guidelines — such as those promoted by the Dark Sky approach — demonstrate that safety does not require over-illumination. <strong>Excessive and poorly designed lighting is not a necessity, but a choice.</strong></p>
+      </div>
+    </div>
+    <div class="sec-col-video reveal d1">
+      <div class="video-frame">
+        <video autoplay loop muted playsinline preload="auto">
+          <source src="brand_assets/video sito .mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALLATION: image left, text right -->
+  <section class="sec-two-col" id="installation">
+    <div class="sec-col-image image-left reveal">
+      <img src="brand_assets/Render Exterior View 02_Night.jpg" alt="HYPER-LIT — exterior view, night">
+    </div>
+    <div class="sec-col-text">
+      <span class="sec-label reveal d1">The Installation</span>
+      <h2 class="col-heading reveal d1">A Threshold<br>Into Dark</h2>
+      <div class="col-body reveal d1">
+        <p>The installation takes the form of a <strong>closed pathway</strong> — a solid, opaque parallelepiped. Its exterior is submerged in an excess of artificial light: luminous signs, glare, and fragmented messages evoke the hyper-exposed urban night.</p>
+        <p>Crossing the threshold marks a transition from visual saturation to <strong>perceptual deprivation</strong>. Inside, darkness becomes a threshold rather than an absence. A single moving LED intermittently guides the visitor through the space, momentarily revealing surfaces and spatial boundaries.</p>
+        <p>Yet light does not provide full understanding: it only allows orientation. <strong>Meaning emerges instead through darkness.</strong></p>
+        <p>When the LED turns off completely, a text appears — <strong>visible exclusively in the absence of light</strong>. The message can only be read once the visitor's eyes adapt to the dark, suggesting that certain forms of knowledge and awareness are accessible only when illumination is reduced.</p>
+        <p>In a world that is constantly illuminated, the installation proposes darkness as a <strong>space of resistance, perception, and re-learning</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL-WIDTH IMAGE -->
+  <div class="full-image">
+    <img src="brand_assets/Render Exterior View 01_Day.png" alt="HYPER-LIT — exterior view, day">
+  </div>
+
+  <!-- CREDITS -->
+  <section class="credits" id="credits">
+    <span class="sec-label reveal">Credits</span>
+    <div class="credits-grid">
+      <div class="reveal">
+        <span class="cred-role">Authors</span>
+        <p class="cred-name">Studio Superfluo<br>Chiara Ciccarelli</p>
+      </div>
+      <div class="reveal d1">
+        <span class="cred-role">Main Sponsor</span>
+        <p class="cred-name">DEStudio Società di<br>Ingegneria SRL</p>
+      </div>
+      <div class="reveal d2">
+        <span class="cred-role">Sponsors</span>
+        <p class="cred-name">Dark Sky International Chapter<br>Sideralis APS<br>CRAS OdV</p>
+      </div>
+      <div class="reveal d3">
+        <span class="cred-role">Technical Partner</span>
+        <p class="cred-name">Standall SRL</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM LOGOTYPE -->
+  <div class="bottom-logo">
+    <span>HYPER-LIT</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="foot-brand">Hyper-Lit — Hello, Darkness. We Will Design</p>
+    <p class="foot-info">
+      BASE Milan &nbsp;·&nbsp; Milano Design Week 2026 &nbsp;·&nbsp; 20–26 April 2026
+    </p>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+      }),
+      { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+    );
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+
+</body>
+</html>
